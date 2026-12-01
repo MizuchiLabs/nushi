@@ -305,7 +305,8 @@ func (g *Guard) pickMode(c Config) (Mode, error) {
 	}
 	if mode == ModeOIDC {
 		if len(c.OIDCClientSecret) < minSecretLen {
-			return "", fmt.Errorf("%s needs at least %d characters", g.env("OIDC_CLIENT_SECRET"), minSecretLen)
+			return "", fmt.Errorf("%s needs at least %d characters, use the client secret your provider made",
+				g.env("OIDC_CLIENT_SECRET"), minSecretLen)
 		}
 		u, err := url.Parse(c.OIDCIssuer)
 		if err != nil || (u.Scheme != "http" && u.Scheme != "https") || u.Host == "" {

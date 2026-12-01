@@ -42,7 +42,7 @@ The env vars carry the app's prefix, `MYAPP_` for an app called `myapp`.
 | `<APP>_API_TOKEN`          | not `none` | at least 32 characters each, comma separated to roll to a new one  |
 | `<APP>_OIDC_ISSUER`        | `oidc`     | `https://id.example.com`                                           |
 | `<APP>_OIDC_CLIENT_ID`     | `oidc`     |                                                                    |
-| `<APP>_OIDC_CLIENT_SECRET` | `oidc`     | at least 16 characters, it also keys the cookie                    |
+| `<APP>_OIDC_CLIENT_SECRET` | `oidc`     | the one your provider made, see [OIDC](#oidc-with-pocketid)        |
 | `<APP>_OIDC_GROUP`         | `oidc`     | optional, only this group gets in, see [Who gets in](#who-gets-in) |
 | `<APP>_PUBLIC_URL`         | `oidc`     | the site root where browsers reach the app, no path                |
 | `<APP>_TRUSTED_PROXIES`    | not `none` | proxy IPs or ranges, see [Behind a proxy](#behind-a-proxy)         |
@@ -80,7 +80,8 @@ proxy moved, the app logs that once too.
 ## OIDC with PocketID
 
 1. Add an OIDC client in PocketID with the callback URL
-   `<PUBLIC_URL>/api/session/oidc/callback`.
+   `<PUBLIC_URL>/api/session/oidc/callback`. Leave "Public client" off, so
+   PocketID makes a client secret.
 2. On the client's Access tab, pick the groups that may sign in. A new client
    lets nobody in.
 3. Set the env vars:
@@ -101,6 +102,12 @@ so point nushi at them instead.
 
 A sign in that starts on another host, such as `127.0.0.1` with a public URL on
 `localhost`, moves to the public URL first and stays there.
+
+Use the client secret your provider made, never one you typed yourself. A
+public client in the provider has no secret and ignores whatever the app sends,
+so a made-up value seems to work. But nushi also signs the session cookie with
+it, and anyone who knows it can sign in without the provider. PKCE doesn't help
+there.
 
 A new client secret ends every session, the same as a new password.
 
