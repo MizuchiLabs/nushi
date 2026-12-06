@@ -32,6 +32,7 @@ const continuePage = `<!doctype html><meta http-equiv="refresh" content="0;url=%
 
 type oidcClient struct {
 	issuer   string
+	host     string
 	public   *url.URL
 	conf     oauth2.Config
 	group    string
@@ -47,10 +48,12 @@ func newOIDC(c Config) *oidcClient {
 	} else {
 		slog.Debug("no oidc group set, the provider decides who gets in")
 	}
-	// pickMode checked it.
+	// pickMode checked both.
+	issuer, _ := url.Parse(c.OIDCIssuer)
 	public, _ := url.Parse(strings.TrimSuffix(c.PublicURL, "/"))
 	return &oidcClient{
 		issuer: c.OIDCIssuer,
+		host:   issuer.Host,
 		public: public,
 		group:  c.OIDCGroup,
 		client: &http.Client{Timeout: 10 * time.Second},

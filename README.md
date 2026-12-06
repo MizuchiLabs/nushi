@@ -207,7 +207,9 @@ doesn't trust that name, so `Require` answers 401. Set `r.Host = "localhost"`.
 | `GET /api/session/oidc`          | oidc mode, send the browser here, `next` is where it lands |
 | `GET /api/session/oidc/callback` | the provider sends the browser back here                   |
 
-`api_token` is only told to a signed in browser. Errors are
+`api_token` is only told to a signed in browser. In oidc mode `oidc_host`
+names the provider, such as `id.example.com`, so the sign in button can say
+where it goes. Errors are
 `application/problem+json` with a `detail`.
 
 ## Frontend
@@ -223,7 +225,7 @@ if (session.signed_in) {
 } else if (session.mode === "password") {
   showPasswordForm();
 } else {
-  showSignInLink(); // <a href="/api/session/oidc">Sign in</a>
+  showSignInLink(); // <a href="/api/session/oidc">Continue to {oidc_host}</a>
 }
 
 async function signIn(password) {

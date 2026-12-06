@@ -112,9 +112,10 @@ type Guard struct {
 }
 
 type session struct {
-	Mode     Mode `json:"mode"`
-	SignedIn bool `json:"signed_in"`
-	APIToken bool `json:"api_token,omitzero"`
+	Mode     Mode   `json:"mode"`
+	SignedIn bool   `json:"signed_in"`
+	APIToken bool   `json:"api_token,omitzero"`
+	OIDCHost string `json:"oidc_host,omitzero"`
 }
 
 type problem struct {
@@ -470,11 +471,15 @@ func (g *Guard) refuseOpen(r *http.Request) string {
 
 func (g *Guard) session(w http.ResponseWriter, r *http.Request) {
 	signedIn := g.Allowed(r)
-	writeJSON(w, http.StatusOK, session{
+	s := session{
 		Mode:     g.mode,
 		SignedIn: signedIn,
 		APIToken: signedIn && g.mode != ModeNone && len(g.tokens) > 0,
-	})
+	}
+	if g.oidc != nil {
+		s.OIDCHost = g.oidc.host
+	}
+	writeJSON(w, http.StatusOK, s)
 }
 
 func (g *Guard) signOut(w http.ResponseWriter, r *http.Request) {

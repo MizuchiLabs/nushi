@@ -474,6 +474,17 @@ func TestSessionJSON(t *testing.T) {
 	assert.JSONEq(t, `{"mode": "password", "signed_in": true, "api_token": true}`, do(g.mux, r).Body.String())
 }
 
+func TestSessionJSONOIDC(t *testing.T) {
+	t.Parallel()
+	g := newGuard(t, Config{
+		OIDCIssuer: "https://id.example.com/application/o/app/", OIDCClientID: "id",
+		OIDCClientSecret: "0123456789abcdef", PublicURL: "https://app.example.com",
+	})
+	r := httptest.NewRequest(http.MethodGet, sessionPath, nil)
+	assert.JSONEq(t, `{"mode": "oidc", "signed_in": false, "oidc_host": "id.example.com"}`,
+		do(g.mux, r).Body.String(), "the sign in button names where it goes")
+}
+
 func TestRequire(t *testing.T) {
 	t.Parallel()
 	g := newGuard(t, Config{Password: testPassword})
