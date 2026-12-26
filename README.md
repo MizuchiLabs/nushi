@@ -161,6 +161,8 @@ return http.Serve(ln, guard.Protect(mux))
 `guard.Allowed(r)` answers the same question as `Require` for a framework's
 own middleware, mode `none` checks included.
 
+`guard.ClientAddr(r)` is the client's address, read through the trusted proxies.
+
 With connect, wrap the handler. An interceptor never sees the `*http.Request`,
 so `Allowed` doesn't fit there.
 

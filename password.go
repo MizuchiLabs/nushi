@@ -28,7 +28,7 @@ type limiter struct {
 }
 
 func (g *Guard) signIn(w http.ResponseWriter, r *http.Request) {
-	from := g.clientAddr(r)
+	from := g.ClientAddr(r)
 	if !g.limiter.attempt(from) {
 		writeProblem(w, http.StatusTooManyRequests, "too many tries, wait a minute")
 		return

@@ -42,7 +42,7 @@ func TestClientAddr(t *testing.T) {
 			if tt.xff != "" {
 				r.Header.Set("X-Forwarded-For", tt.xff)
 			}
-			assert.Equal(t, netip.MustParseAddr(tt.want), g.clientAddr(r))
+			assert.Equal(t, netip.MustParseAddr(tt.want), g.ClientAddr(r))
 		})
 	}
 }

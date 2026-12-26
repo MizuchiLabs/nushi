@@ -18,8 +18,9 @@ var localRanges = []netip.Prefix{
 	netip.MustParsePrefix("fc00::/7"),
 }
 
-// clientAddr is the last hop the trusted proxies don't vouch for.
-func (g *Guard) clientAddr(r *http.Request) netip.Addr {
+// ClientAddr is the address of the client, the last hop the trusted proxies
+// don't vouch for. In mode none it is the direct peer.
+func (g *Guard) ClientAddr(r *http.Request) netip.Addr {
 	addr := peer(r)
 	if !g.viaProxy(r) {
 		return addr
